@@ -22,6 +22,7 @@ import withReactContent from "sweetalert2-react-content";
 import { GetInTouchData } from "../../types/get_in_touch";
 import { getInTouch } from "../../service/get_in_touch";
 import { createInbox } from "../../service/inbox";
+import { notifyDiscord } from "../../service/discord";
 
 export const Contact = () => {
   const { t, i18n } = useTranslation();
@@ -49,6 +50,8 @@ export const Contact = () => {
         ...formData,
         lang: i18n.language === "th" ? "th" : "en",
       });
+
+      notifyDiscord(formData).catch(console.error);
 
       ReactSwal.fire({
         title: t("contact.form.success_title"),
